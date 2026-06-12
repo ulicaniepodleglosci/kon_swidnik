@@ -41,7 +41,7 @@ scene.add(new THREE.HemisphereLight(0xbfd9ff, 0x6a7f4f, 0.85));
 const sun = new THREE.DirectionalLight(0xfff2cc, 1.6);
 sun.position.set(90, 140, 70);
 sun.castShadow = true;
-sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.mapSize.set(2048, 2048);
 sun.shadow.camera.left = -240;
 sun.shadow.camera.right = 240;
 sun.shadow.camera.top = 240;
@@ -96,7 +96,8 @@ const finale = {
 
 quests.onFinale = () => {
   finale.active = true;
-  finale.t = 0;
+  // Przewinięcie finału do testów: ?ffwd=sekundy
+  finale.t = Number(params.get('ffwd')) || 0;
   finale.radius = Math.hypot(finale.basePos.x - finale.center.x, finale.basePos.z - finale.center.z);
   finale.angle0 = Math.atan2(finale.basePos.z - finale.center.z, finale.basePos.x - finale.center.x);
   finale.audioHandle = audio.heliLoop();
@@ -153,7 +154,18 @@ function updateFinale(dt) {
 const camOffsetBack = 9.5;
 const camHeight = 4.6;
 const lookTarget = new THREE.Vector3();
-camera.position.set(L.start.x, 6, L.start.z + 12);
+
+/** Ustawia kamerę dokładnie za koniem (start gry, teleport). */
+function snapCamera() {
+  camera.position.set(
+    horse.pos.x - Math.sin(horse.yaw) * camOffsetBack,
+    horse.pos.y + camHeight,
+    horse.pos.z - Math.cos(horse.yaw) * camOffsetBack
+  );
+  lookTarget.set(horse.pos.x, horse.pos.y + 2.4, horse.pos.z);
+  camera.lookAt(lookTarget);
+}
+snapCamera();
 
 function updateCamera(dt) {
   const back = new THREE.Vector3(-Math.sin(horse.yaw), 0, -Math.cos(horse.yaw));
@@ -193,6 +205,9 @@ window.addEventListener('keydown', () => audio.ensure(), { once: true });
 
 if (params.get('autostart') === '1') {
   startGame();
+  // Skok do zadania n (testy): ?step=n
+  const step = Number(params.get('step'));
+  if (Number.isInteger(step) && step > 0 && step <= 8) quests._setStep(step);
 }
 
 // Teleport do testów: ?tp=x,z,yaw
@@ -200,7 +215,7 @@ if (params.has('tp')) {
   const [x, z, yaw] = params.get('tp').split(',').map(Number);
   if (Number.isFinite(x) && Number.isFinite(z)) {
     horse.setPose(x, z, Number.isFinite(yaw) ? yaw : 0);
-    camera.position.set(x - Math.sin(yaw || 0) * 10, 6, z - Math.cos(yaw || 0) * 10);
+    snapCamera();
   }
 }
 

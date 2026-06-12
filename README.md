@@ -54,7 +54,8 @@ vendor/         — Three.js r165 (dołączony lokalnie, działa offline)
 ## Parametry debugowania
 
 - `?autostart=1` — pomija ekran startowy (przydatne do testów).
-- `?tp=x,z,yaw` — teleportuje konia, np. `?tp=130,-20,0` (fabryka PZL).
+- `?tp=x,z,yaw` — teleportuje konia, np. `?tp=78,-18,1.57` (fabryka PZL).
+- `?step=n` — przeskakuje do zadania `n` (1–8, wymaga `autostart=1`).
 
 ---
 

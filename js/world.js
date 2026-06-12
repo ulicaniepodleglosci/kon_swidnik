@@ -240,13 +240,15 @@ export function buildWorld(scene) {
       new THREE.PlaneGeometry(16, 2.4),
       new THREE.MeshBasicMaterial({ map: makeTextTexture('LOTNISKO ŚWIDNIK', { font: 'bold 60px "Segoe UI", sans-serif', bg: '#1d4a2c', fg: '#ffffff' }) })
     );
-    sign.position.set(14, 3.4, -124);
+    sign.rotation.y = 0.35;
+    sign.position.set(34, 3.4, -122);
     group.add(sign);
     const signPostL = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 3.4, 6), mat(0x888888));
-    signPostL.position.set(7, 1.7, -124.1);
+    signPostL.position.set(27.5, 1.7, -119.9);
     const signPostR = signPostL.clone();
-    signPostR.position.x = 21;
+    signPostR.position.set(40.5, 1.7, -124.7);
     group.add(signPostL, signPostR);
+    colliders.push({ type: 'rect', x: 34, z: -122, hw: 7.5, hd: 1 });
   }
 
   // ---------- Śmigłowiec (inspirowany PZL Sokół) ----------
