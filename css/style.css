@@ -1,0 +1,139 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #0c1420;
+  color: #fff;
+}
+
+#game { display: block; width: 100%; height: 100%; }
+
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud {
+  position: fixed; inset: 0; pointer-events: none;
+}
+
+#mission-panel {
+  position: absolute; top: 18px; left: 18px; max-width: 360px;
+  background: rgba(12, 24, 38, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+#mission-step {
+  font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase;
+  color: #7fd0ff; margin-bottom: 4px;
+}
+
+#mission-text { font-size: 16px; line-height: 1.35; }
+
+#status-panel {
+  position: absolute; top: 18px; right: 18px; text-align: right;
+  background: rgba(12, 24, 38, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 10px 16px;
+}
+
+#clock { font-size: 20px; font-variant-numeric: tabular-nums; }
+
+#items { font-size: 14px; color: #ffd87f; margin-top: 4px; }
+
+/* ---------- Podpowiedź ---------- */
+#prompt {
+  position: fixed; bottom: 130px; left: 50%; transform: translateX(-50%);
+  background: rgba(12, 24, 38, 0.85);
+  border: 1px solid rgba(127, 208, 255, 0.5);
+  border-radius: 999px;
+  padding: 8px 20px; font-size: 15px;
+  pointer-events: none;
+}
+
+/* ---------- Toast ---------- */
+#toast {
+  position: fixed; top: 96px; left: 50%; transform: translateX(-50%);
+  background: rgba(20, 60, 30, 0.88);
+  border: 1px solid rgba(140, 255, 170, 0.45);
+  border-radius: 12px;
+  padding: 10px 22px; font-size: 16px;
+  pointer-events: none;
+  animation: toast-pop 0.25s ease-out;
+}
+
+@keyframes toast-pop {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ---------- Dialog ---------- */
+#dialog {
+  position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+  width: min(680px, 92vw);
+  background: rgba(10, 20, 34, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 16px 22px 12px;
+}
+
+#dialog-name { font-size: 13px; font-weight: 700; color: #ffd87f; margin-bottom: 6px; }
+#dialog-text { font-size: 17px; line-height: 1.45; min-height: 48px; }
+#dialog-hint { font-size: 12px; color: #9fb6cc; text-align: right; margin-top: 8px; }
+
+/* ---------- Nakładki pełnoekranowe ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(16, 34, 54, 0.82), rgba(5, 12, 20, 0.94));
+  backdrop-filter: blur(4px);
+}
+
+.panel {
+  max-width: 560px; width: 92vw;
+  background: rgba(14, 28, 44, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 36px 40px;
+  text-align: center;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.panel h1 {
+  font-size: 34px; margin-bottom: 4px;
+  background: linear-gradient(90deg, #ffd87f, #ff9d5c);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.subtitle { color: #7fd0ff; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+
+.story { font-size: 15px; line-height: 1.55; color: #d7e4f2; margin-bottom: 20px; text-align: left; }
+
+.controls { margin: 0 auto 24px; border-collapse: collapse; font-size: 14px; }
+.controls td { padding: 4px 12px; text-align: left; color: #c2d4e6; }
+
+kbd {
+  display: inline-block; min-width: 24px; text-align: center;
+  background: #1d3a55;
+  border: 1px solid #3c6285; border-bottom-width: 3px;
+  border-radius: 6px; padding: 2px 7px; margin: 0 2px;
+  font-family: inherit; font-size: 12px; color: #fff;
+}
+
+button {
+  font-family: inherit; font-size: 17px; font-weight: 700;
+  color: #102030;
+  background: linear-gradient(180deg, #ffd87f, #f2a64a);
+  border: none; border-radius: 12px;
+  padding: 13px 34px; cursor: pointer;
+  box-shadow: 0 6px 22px rgba(242, 166, 74, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+button:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(242, 166, 74, 0.5); }
+button:active { transform: translateY(0); }

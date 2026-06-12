@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koń w Świdniku — gra przygodowa 3D</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="mission-panel">
+    <div id="mission-step">Zadanie</div>
+    <div id="mission-text">…</div>
+  </div>
+  <div id="status-panel">
+    <div id="clock">00:00</div>
+    <div id="items" class="hidden">Jabłka: 0/5</div>
+  </div>
+</div>
+
+<!-- Podpowiedź interakcji -->
+<div id="prompt" class="hidden">E — porozmawiaj</div>
+
+<!-- Komunikaty -->
+<div id="toast" class="hidden"></div>
+
+<!-- Dialog -->
+<div id="dialog" class="hidden">
+  <div id="dialog-name">Pani Krysia</div>
+  <div id="dialog-text">…</div>
+  <div id="dialog-hint">E — dalej</div>
+</div>
+
+<!-- Ekran startowy -->
+<div id="start-screen" class="overlay">
+  <div class="panel">
+    <h1>Koń w Świdniku</h1>
+    <p class="subtitle">przygodowa gra 3D</p>
+    <p class="story">
+      Jesteś Kasztanem — najsłynniejszym koniem w Świdniku. Dziś na lotnisku
+      odbywa się wielki pokaz śmigłowców, ale zanim tam dotrzesz, mieszkańcy
+      miasta będą potrzebować Twojej pomocy. Wyjdź z łąki i ruszaj na rynek!
+    </p>
+    <table class="controls">
+      <tr><td><kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd></td><td>jazda i skręt</td></tr>
+      <tr><td><kbd>Shift</kbd></td><td>galop</td></tr>
+      <tr><td><kbd>Spacja</kbd></td><td>skok</td></tr>
+      <tr><td><kbd>E</kbd></td><td>rozmowa / interakcja</td></tr>
+    </table>
+    <button id="start-btn">Rozpocznij przygodę</button>
+  </div>
+</div>
+
+<!-- Ekran końcowy -->
+<div id="end-screen" class="overlay hidden">
+  <div class="panel">
+    <h1>Pokaz zakończony!</h1>
+    <p class="story">
+      Śmigłowiec ze Świdnika zatoczył krąg nad miastem, a Ty, Kasztanie,
+      pomogłeś wszystkim zdążyć na czas. Pani Krysia macha jabłkiem,
+      a inżynier Heniek salutuje marchewką. Brawo!
+    </p>
+    <p id="end-time" class="subtitle">Czas przygody: 00:00</p>
+    <button id="restart-btn">Zagraj jeszcze raz</button>
+  </div>
+</div>
+
+<div id="errlog" class="hidden" aria-hidden="true"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
